@@ -1,0 +1,20 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*service-account*.json
+*credentials*.json
+
+# Local copy of the sheet (private business data)
+local-data/
+
+# Build output and dependencies
+node_modules/
+dist/
+supabase/.temp/
+supabase/.branches/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.log

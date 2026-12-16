@@ -1,0 +1,6 @@
+# Minimal Supabase CLI config. You do NOT need to run `npx supabase init`.
+project_id = "golden-dashboard"
+
+[functions.get-data]
+# Keep this ON: requests without a valid Supabase token are refused.
+verify_jwt = true
