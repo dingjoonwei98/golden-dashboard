@@ -1,4 +1,4 @@
-import { localMode, supabase } from "../lib/supabase";
+import { localMode, supabase, usernameToEmail } from "../lib/supabase";
 
 export function renderLogin(): string {
   return `
@@ -9,8 +9,9 @@ export function renderLogin(): string {
       ${
         supabase
           ? `
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" autocomplete="username" required />
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none"
+        autocorrect="off" spellcheck="false" required />
       <label for="password">Password</label>
       <input id="password" name="password" type="password" autocomplete="current-password" required />
       <button class="btn btn-primary" type="submit" id="login-btn">Log in</button>`
@@ -40,15 +41,15 @@ export function bindLogin(onLocalEnter: () => void): void {
       if (localMode) onLocalEnter();
       return;
     }
-    const email = (document.getElementById("email") as HTMLInputElement).value.trim();
+    const username = (document.getElementById("username") as HTMLInputElement).value;
     const password = (document.getElementById("password") as HTMLInputElement).value;
     btn.disabled = true;
     btn.textContent = "Checking…";
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const { error } = await supabase.auth.signInWithPassword({ email: usernameToEmail(username), password });
     btn.disabled = false;
     btn.textContent = "Log in";
     if (error) {
-      let text = "That email or password is not right. Please try again.";
+      let text = "That username or password is not right. Please try again.";
       if (error.status === 429 || /rate|too many/i.test(error.message)) {
         text = "Too many tries. Please wait a few minutes and try again.";
       } else if (/fetch|network/i.test(error.message)) {

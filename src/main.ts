@@ -2,7 +2,7 @@ import "./style.css";
 import type { DashboardData } from "../supabase/functions/_shared/parse.ts";
 import { fetchData } from "./lib/api";
 import { esc } from "./lib/format";
-import { localMode, supabase } from "./lib/supabase";
+import { emailToUsername, localMode, supabase } from "./lib/supabase";
 import { renderDashboardBody, type ViewState } from "./ui/dashboard";
 import { bindLogin, renderLogin } from "./ui/login";
 import type { SalesMode } from "./lib/sales";
@@ -139,7 +139,7 @@ if (supabase) {
       if (!session) {
         if (view !== "login") showLogin();
       } else if ((event === "INITIAL_SESSION" || event === "SIGNED_IN") && view !== "dashboard") {
-        showDashboard(session.user.email ?? "Logged in");
+        showDashboard(emailToUsername(session.user.email));
       }
     }, 0);
   });
